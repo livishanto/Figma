@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechSpark Developer Summit 2026 — Event Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-input: #f8fafc;
+      --brand-primary: #4f46e5;
+      --brand-primary-hover: #4338ca;
+      --brand-primary-soft: #eef2ff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --text-placeholder: #94a3b8;
+      --border-subtle: #e2e8f0;
+      --border-input: #cbd5e1;
+      --shadow-card: 0 12px 32px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 20px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--brand-primary);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      background-color: var(--brand-primary);
+      color: #ffffff !important;
+      font-weight: 600 !important;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--brand-primary-hover);
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 56px 80px 64px;
+      display: flex;
+      align-items: flex-start;
+      gap: 64px;
+    }
+
+    /* Left Column */
+    .event-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      background-color: var(--brand-primary-soft);
+      color: var(--brand-primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--brand-primary);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-title {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 52px;
+      letter-spacing: -0.8px;
+      color: var(--text-primary);
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      line-height: 26px;
+      color: var(--text-secondary);
+    }
+
+    .highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .highlight-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--brand-primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .highlight-text h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .highlight-text p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .speakers-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+    }
+
+    .speakers-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .speaker-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .speaker-info .name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .speaker-info .role {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Right Column: Form Card */
+    .form-card {
+      width: 520px;
+      flex-shrink: 0;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-input);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input::placeholder {
+      color: var(--text-placeholder);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .two-col-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .terms-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .terms-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand-primary);
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-color: var(--brand-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 24px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--brand-primary-hover);
+    }
+
+    .submit-btn:active {
+      transform: translateY(1px);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .confirmation-banner {
+      display: none;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      padding: 20px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    @media (max-width: 1080px) {
+      .navbar,
+      .main-content,
+      .footer {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .main-content {
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .form-card {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 32px;
+        line-height: 40px;
+      }
+
+      .speakers-row,
+      .two-col-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="#" class="brand">
+      <div class="logo-mark">T</div>
+      <span class="brand-name">TechSpark 2026</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#schedule">Schedule</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#venue">Venue</a>
+      <a href="#faq">FAQ</a>
+      <a href="#register" class="nav-cta">Register Now</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section class="event-details">
+      <div class="badge">
+        <span class="live-dot"></span>
+        <span>DEC 18–19, 2026 • HYBRID SUMMIT</span>
+      </div>
+
+      <div class="hero-copy">
+        <h1 class="hero-title">TechSpark Developer Summit 2026</h1>
+        <p class="hero-subtitle">
+          Join 2,000+ engineers, product designers, and AI builders for two days of keynotes,
+          hands-on workshops, and live demos.
+        </p>
+      </div>
+
+      <div class="highlights">
+        <div class="highlight-card">
+          <div class="icon-box">📅</div>
+          <div class="highlight-text">
+            <h3>Date &amp; Time</h3>
+            <p>Friday–Saturday, Dec 18–19 • 9:00 AM – 6:00 PM IST</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="icon-box">📍</div>
+          <div class="highlight-text">
+            <h3>Venue</h3>
+            <p>Grand Convention Center, Bengaluru &amp; Live Stream</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="icon-box">🎟️</div>
+          <div class="highlight-text">
+            <h3>Passes</h3>
+            <p>Free General Admission • Pro Workshop Pass Available</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="speakers-section" id="speakers">
+        <span class="section-label">FEATURED SPEAKERS</span>
+        <div class="speakers-row">
+          <div class="speaker-card">
+            <div class="avatar" style="background-color: #4f46e5;">AK</div>
+            <div class="speaker-info">
+              <div class="name">Ananya Kapoor</div>
+              <div class="role">Staff AI Eng</div>
+            </div>
+          </div>
+          <div class="speaker-card">
+            <div class="avatar" style="background-color: #0ea5e9;">RV</div>
+            <div class="speaker-info">
+              <div class="name">Rohan Verma</div>
+              <div class="role">Design Lead</div>
+            </div>
+          </div>
+          <div class="speaker-card">
+            <div class="avatar" style="background-color: #10b981;">MS</div>
+            <div class="speaker-info">
+              <div class="name">Meera Nair</div>
+              <div class="role">Principal Arch</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-card" id="register">
+      <div class="form-header">
+        <h2>Reserve Your Spot</h2>
+        <p>Complete the form below to get your instant event pass.</p>
+      </div>
+
+      <form id="registration-form">
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" required />
+        </div>
+
+        <div class="two-col-row">
+          <div class="field">
+            <label for="ticketTier">Ticket Tier</label>
+            <select id="ticketTier" name="ticketTier">
+              <option value="General (Free)">General (Free)</option>
+              <option value="Pro Workshop">Pro Workshop</option>
+              <option value="Virtual Pass">Virtual Pass</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="track">Primary Track</label>
+            <select id="track" name="track">
+              <option value="AI & Web Dev">AI &amp; Web Dev</option>
+              <option value="UI/UX & Design Systems">UI/UX &amp; Design Systems</option>
+              <option value="Cloud & Architecture">Cloud &amp; Architecture</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="organization">Organization / University</label>
+          <input id="organization" name="organization" type="text" placeholder="Company or College name (Optional)" />
+        </div>
+
+        <label class="terms-row">
+          <input type="checkbox" required checked />
+          <span>I agree to the Event Code of Conduct &amp; Privacy Policy</span>
+        </label>
+
+        <button type="submit" class="submit-btn">Complete Registration →</button>
+
+        <div id="confirmation" class="confirmation-banner"></div>
+      </form>
+
+      <p class="footer-note">Instant e-ticket delivery • Free cancellation anytime</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 TechSpark Summit. All rights reserved.</span>
+    <span class="footer-links">Support • Code of Conduct • Privacy</span>
+  </footer>
+
+  <script>
+    document.getElementById("registration-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const tier = document.getElementById("ticketTier").value;
+      const track = document.getElementById("track").value;
+      const banner = document.getElementById("confirmation");
+      banner.textContent = `Registration confirmed for ${name} (${tier} • ${track}). Your e-ticket has been sent to ${email}.`;
+      banner.style.display = "block";
+    });
+  </script>
+</body>
+</html>

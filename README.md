@@ -1,34 +1,48 @@
-# Ex09 Event Registration Web Application
-# Date:
-# AIM:
-To design, develop and deploy a web application for event registration.
+# Ex08 Event Registration Web Application
+## Date:
+11-12-2026
 
-# DESIGN STEPS:
-## Step 1:
-Create a new frame.
+## AIM:
+To design, develop and deploy a web application for event registration using Figma UI tool.
 
-## Step 2:
-Select any one preset size of your choice.
-
-## Step 3:
-Select the shapes you need.
-
-## Step 4:
-Import images as needed.
-
-## Step 5:
-Create pages based on your need and link them.
-
-## Step 6:
-Validate the HTML and CSS code.
-
-## Step 6:
-Publish the website in the given URL.
-
-# DESIGN TOOL:
+## UI DESIGN TOOL:
 Figma
 
-# CODE:
-# OUTPUT:
-# RESULT:
-The program to design, develop and deploy a web application for event registration is completed successfully.
+## DESIGN STEPS:
+
+### Step 1:
+Use frames to represent screens or sections.
+
+### Step 2:
+Add column grids for consistent spacing and alignment.
+
+### Step 3:
+Insert shapes, text, buttons, and icons.
+
+### Step 4:
+Use Auto Layout for flexible, responsive design.
+
+### Step 5:
+Define color, text, and effect styles globally for consistency.
+
+### Step 6:
+Name layers logically and group related elements.
+
+### Step 6:
+Link frames to show navigation or interactions.
+
+### Step 7:
+Select the specific frame while generating code using Anima plugin.
+
+## CODE:
+
+- **Figma Design:** [Ex08 Event Registration Web Application](https://www.figma.com/design/0Fs0walbEjn5FFcCktYJkL)
+- **HTML / CSS / JS Implementation:** [`index.html`](index.html)
+
+## OUTPUT:
+
+![Figma Event Registration Design](figma-design-screenshot.png)
+
+
+## RESULT:
+The program to design, develop and deploy a web application for event registration using Figma UI tool is completed successfully.
